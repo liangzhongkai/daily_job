@@ -1,7 +1,7 @@
 # 安装依赖 pip3 install requests schedule selenium
 # 功能：每10分钟打开 https://app.hyperliquid.xyz/fundingComparison，
 #       切换到 Hourly，解析表格中 Hyperliquid / Binance-HL Arb 两列，
-#       任一列绝对值 >= 0.02% 时通过微信模板消息推送。
+#       任一列绝对值 >= 0.06% 时通过微信模板消息推送。
 import os
 import re
 import time
@@ -26,8 +26,8 @@ template_id = os.environ.get("TEMPLATE_ID")
 
 # 目标页面与筛选阈值
 FUNDING_URL = "https://app.hyperliquid.xyz/fundingComparison"
-# 阈值：0.02%（页面上显示的是百分数字符串，直接和 0.02 比较）
-THRESHOLD_PERCENT = 0.02
+# 阈值：0.06%（页面上显示的是百分数字符串，直接和 0.06 比较）
+THRESHOLD_PERCENT = 0.06
 # 需要检查的列标题（不看正负号，取绝对值）
 TARGET_COLUMNS = ["Hyperliquid", "Binance-HL Arb"]
 

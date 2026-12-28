@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-扫描 Hyperliquid 永续合约，三种15m信号：
+扫描 Hyperliquid 永续合约，三种5m信号：
 1. 长影线：上影或下影(任一)长度 >= 实体|open-close|，且当根成交额 > 前12根均值*5（放量）；
 2. 突涨/突跌：|open-close| >= 前12根平均实体的10倍（不看影线，不要求放量）；
 3. 以上信号均要求当根估算美元成交额 >= MIN_QUOTE_VOL。
 数据源：Hyperliquid info API（metaAndAssetCtxs / candleSnapshot）。
 注意：Hyperliquid K 线只有币本位成交量 v，美元成交额用 v*当根均价估算。
-由外部 cron（cron-job.org 每15分钟）触发，GitHub Actions 仅做兜底限频。
+由外部 cron（cron-job.org 每5分钟）触发，GitHub Actions 仅做兜底限频。
 """
 import os
 import time
@@ -28,7 +28,7 @@ WX_OPEN_ID = os.environ.get("OPEN_ID")
 WX_TEMPLATE_ID = os.environ.get("TEMPLATE_ID")
 
 API = "https://api.hyperliquid.xyz/info"
-INTERVAL = "15m"
+INTERVAL = "5m"
 N_BARS = 13           # 取13根：最后1根为待判定K线，前12根算均量
 MIN_QUOTE_VOL = 50_000   # 最低美元成交额过滤
 MAX_WORKERS = 6
@@ -227,7 +227,7 @@ def main():
             lines.append(f"{h['symbol']}  {h['side']}/实体={h['wick_body']}  "
                          f"放量={h['vol_x']}x  "
                          f"成交额≈{h['quote_v']:,}$  价格={h['price']}")
-    text = f"HL 15m 信号 {len(hits)} 个: " + " ".join(lines)
+    text = f"HL 5m 信号 {len(hits)} 个: " + " ".join(lines)
     print(text)
     push_wx_template(text)
 
